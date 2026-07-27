@@ -1,0 +1,23 @@
+# === 보너스 과제: Docker Compose ===
+# "컨테이너 실행 명령"을 "문서화된 실행 설정"으로 바꾼다.
+# 실행:  docker compose up -d   /   종료:  docker compose down
+services:
+  web:
+    build: .                       # 같은 폴더의 Dockerfile로 빌드
+    image: codyssey-week1-web:1.0
+    container_name: codyssey-web
+    ports:
+      - "8080:80"                  # host:container 포트 매핑
+    environment:
+      - APP_ENV=dev                # 환경변수 주입 (설정과 코드 분리)
+    volumes:
+      - web-data:/data             # 이름있는 볼륨 → 데이터 영속성
+    restart: unless-stopped
+
+  # 보너스: 멀티 컨테이너 예시(보조 서비스). 필요 시 주석 해제해서 사용.
+  # cache:
+  #   image: redis:alpine
+  #   container_name: codyssey-cache
+
+volumes:
+  web-data:                        # named volume 선언

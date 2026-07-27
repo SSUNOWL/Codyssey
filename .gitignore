@@ -1,0 +1,25 @@
+# --- Secrets / credentials (절대 커밋 금지) ---
+*.pem
+*.key
+*.pfx
+.env
+.env.*
+*credentials*
+*secret*
+id_rsa
+id_ed25519
+*.token
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Editor ---
+.vscode/
+.idea/
+*.swp
+
+# --- Logs / temp ---
+*.log
+tmp/
