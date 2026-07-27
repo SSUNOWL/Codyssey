@@ -7,7 +7,7 @@
 
 ## 0. 제출 정보
 
-- **GitHub 저장소**: <!-- (레포 생성 후 링크) -->
+- **GitHub 저장소**: https://github.com/SSUNOWL/Week1_Dev_Workstation
 - **작성자**: <!-- 이름 -->
 - **작성일**: <!-- YYYY-MM-DD -->
 
