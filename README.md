@@ -9,21 +9,21 @@
 
 | OS | Shell | Runtime | Docker | Git |
 |----|-------|---------|--------|-----|
-| MacOS(15.7.4, 24G517) | zsh 455.1 | OrbStack |  Docker version 28.5.2, build ecc6942Docker version 28.5.2|  git version 2.53.0 |
+| MacOS(15.7.4, 24G517) | zsh 455.1 | OrbStack |  Docker version 28.5.2, build ecc6942 | git version 2.53.0 |
 
 ## 3. 수행 체크리스트
 
-- [ ] 터미널 조작
-- [ ] 권한 변경 (파일 1 + 디렉토리 1)
-- [ ] Docker 설치·점검
-- [ ] hello-world
-- [ ] ubuntu 진입 + attach/exec 차이
-- [ ] 커스텀 이미지 빌드/실행
-- [ ] 포트 매핑 접속
-- [ ] 바인드 마운트 반영
-- [ ] 볼륨 영속성
-- [ ] Git 설정
-- [ ] GitHub/VSCode 연동
+- [x] 터미널 조작
+- [x] 권한 변경 (파일 1 + 디렉토리 1)
+- [x] Docker 설치·점검
+- [x] hello-world
+- [x] ubuntu 진입 + attach/exec 차이
+- [x] 커스텀 이미지 빌드/실행
+- [x] 포트 매핑 접속
+- [x] 바인드 마운트 반영
+- [x] 볼륨 영속성
+- [x] Git 설정
+- [x] GitHub 연동 (CLI)
 - [ ] (보너스) Compose / 환경변수 / SSH
 
 ---
@@ -342,7 +342,7 @@ sunj03217920@c3r4s3 practice %
 ```bash
 $ docker build -t codyssey-week1-web:1.0 .
 $ docker run -d -p 8080:80 --name codyssey-web codyssey-week1-web:1.0 ; docker ps
-# ✍️ 빌드/실행 출력 붙여넣기
+
 sunj03217920@c3r4s3 Codyssey % docker build -t codyssey-week1-web:1.0 .
 [+] Building 0.8s (7/7) FINISHED                                docker:orbstack
  => [internal] load build definition from Dockerfile                       0.1s
@@ -392,7 +392,7 @@ sunj03217920@c3r4s3 Codyssey %
 
 ```
 
-> 📷 주소창(포트 포함) + 응답 화면을 함께 캡처.
+> 브라우저 접속 화면 (주소창 포트 8080 + 응답).
 ![포트 8080](docs/images/week1_practice1_app_screenshot.png)
 
 
@@ -490,8 +490,14 @@ sunj03217920@c3r4s3 Codyssey %
 
 ```
 
-> 📷 VSCode에서 GitHub 로그인 + 저장소 연동된 화면 (토큰 노출 없이).
-<!-- ![VSCode 연동](docs/images/github-link.png) -->
+GitHub 연동은 VSCode 대신 CLI(git)로 수행했다. 원격 origin이 GitHub 저장소이고 push가 동작하는 것이 연동 증거다.
+
+```bash
+$ git remote -v
+$ git log --oneline -3
+$ git push
+# 위 명령을 실행하고 실제 출력을 여기에 붙여넣기 (토큰/민감정보 마스킹)
+```
 
 ---
 
@@ -514,8 +520,11 @@ sunj03217920@c3r4s3 Codyssey %
 - **확인**: `docker ps`로 점유 컨테이너 발견.
 - **해결**: `docker rm -f <name>` 또는 다른 포트(`-p 8081:80`).
 
-### 2) ✍️ 두 번째 (실습 중 실제로 막힌 것)
-- **문제**: · **원인 가설**: · **확인**: · **해결**:
+### 2) 삭제된 컨테이너에 exec 시도 → `No such container`
+- **문제**: `docker exec vol-test cat /data/hello.txt` 실행 시 `Error response from daemon: No such container: vol-test`.
+- **원인 가설**: 앞서 `docker rm -f vol-test`로 컨테이너를 이미 삭제함. 컨테이너는 사라졌지만 데이터는 볼륨(mydata)에 남아있음.
+- **확인**: `docker ps -a`에 vol-test 없음 / `docker volume ls`에 mydata 존재.
+- **해결**: 볼륨을 새 컨테이너(vol-test2)에 연결 → `docker exec vol-test2 cat /data/hello.txt` → `hi`. 볼륨이 컨테이너 수명과 분리됨을 확인.
 
 ## (보너스)
 
