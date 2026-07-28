@@ -1,7 +1,0 @@
-# 빌드 컨텍스트에서 제외 (이미지에 불필요/민감 파일 반입 방지)
-README.md
-docs/
-docker-compose.yml
-.env
-.env.*
-*.log

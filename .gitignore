@@ -15,10 +15,11 @@ id_ed25519
 Thumbs.db
 desktop.ini
 
-# --- Editor ---
+# --- Editor / tooling ---
 .vscode/
 .idea/
 *.swp
+.claude/
 
 # --- Logs / temp ---
 *.log
