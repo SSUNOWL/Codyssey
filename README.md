@@ -1,6 +1,5 @@
 # Week 1 — 개발 워크스테이션 구축 (Terminal · Docker · Git)
 
-> **채우기 범례** — `✍️` 명령/출력 복붙 자리 · `📷` 스크린샷 자리(`docs/images/`에 저장 후 아래 주석 `<!-- -->` 해제). 긴 출력은 `<details>`로 접기. 토큰·비밀번호는 마스킹.
 
 ## 1. 개요
 
@@ -103,7 +102,7 @@ sunj03217920@c3r4s3 practice %
 ## 6. Docker 설치·점검
 
 ```bash
-# ✍️ 출력
+
 sunj03217920@c3r4s3 practice % docker --version
 Docker version 28.5.2, build ecc6942
 ```
@@ -111,7 +110,7 @@ Docker version 28.5.2, build ecc6942
 
 
 ```text
-✍️ docker info 붙여넣기
+
 sunj03217920@c3r4s3 practice % docker info
 Client:
  Version:    28.5.2
@@ -220,7 +219,6 @@ sunj03217920@c3r4s3 practice %
 $ docker pull nginx:alpine ; docker images
 $ docker ps ; docker ps -a
 $ docker logs <container> ; docker stats --no-stream
-# ✍️ 출력 붙여넣기
 sunj03217920@c3r4s3 Codyssey % docker pull nginx:alpine
 docker alpine: Pulling from library/nginx
 Digest: sha256:4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752
@@ -375,7 +373,7 @@ sunj03217920@c3r4s3 Codyssey %
 
 ```bash
 $ curl http://localhost:8080
-# ✍️ curl 응답 붙여넣기
+
 sunj03217920@c3r4s3 Codyssey % curl http://localhost:8080
 <!DOCTYPE html>
 <html lang="ko">
@@ -403,7 +401,7 @@ sunj03217920@c3r4s3 Codyssey %
 ```bash
 $ docker run -d -p 8082:80 -v $(pwd)/app:/usr/share/nginx/html --name bind-test nginx:alpine
 $ echo '<h1>changed!</h1>' >> app/index.html
-# ✍️ 실행 출력 붙여넣기
+
 sunj03217920@c3r4s3 Codyssey % docker run -d -p 8082:80 -v $(pwd)/app:/usr/share/nginx/html --name bind-test nginx:alpine
 ce02d716979d55203e304033080d0d85681fb0d0d942e6dec3e31ef5514386de
 sunj03217920@c3r4s3 Codyssey % echo '<h1>changed!</h1>' >> app/index.html
@@ -425,8 +423,7 @@ sunj03217920@c3r4s3 Codyssey %
 
 ```
 
-> 📷 호스트 파일 수정 전/후 브라우저 화면.
-<!-- ![before](docs/images/bind-before.png) -->
+
 ![before](docs/images/week1_practice1_app_screenshot.png)
 ![after](docs/images/week1_practice1_app_screenshot_after.png)
 
@@ -469,7 +466,7 @@ sunj03217920@c3r4s3 Codyssey %
 
 ```bash
 $ git config --list      # user.name / user.email / init.defaultBranch
-# ✍️ 출력 붙여넣기
+
 sunj03217920@c3r4s3 Codyssey % git config user.email "87426901+SSUNOWL@users.noreply.github.com"
 sunj03217920@c3r4s3 Codyssey % git config user.name "Sunjae"
 sunj03217920@c3r4s3 Codyssey % git config --list
