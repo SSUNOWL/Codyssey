@@ -7,7 +7,7 @@
 
 ## 0. 제출 정보
 
-- **GitHub 저장소**: https://github.com/SSUNOWL/Week1_Dev_Workstation
+- **GitHub 저장소**: https://github.com/SSUNOWL/Codyssey  (제출 브랜치: `week1`)
 - **작성자**: <!-- 이름 -->
 - **작성일**: <!-- YYYY-MM-DD -->
 
