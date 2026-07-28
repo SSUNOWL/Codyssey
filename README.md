@@ -14,9 +14,18 @@
 
 ## 3. 수행 체크리스트
 
-- [ ] 터미널 조작 · [ ] 권한 변경 · [ ] Docker 점검 · [ ] hello-world · [ ] ubuntu attach/exec
-- [ ] 커스텀 이미지 빌드/실행 · [ ] 포트 매핑 · [ ] 바인드 마운트 · [ ] 볼륨 영속성
-- [ ] Git 설정 · [ ] GitHub/VSCode 연동 · [ ] (보너스) Compose/환경변수/SSH
+- [ ] 터미널 조작
+- [ ] 권한 변경 (파일 1 + 디렉토리 1)
+- [ ] Docker 설치·점검
+- [ ] hello-world
+- [ ] ubuntu 진입 + attach/exec 차이
+- [ ] 커스텀 이미지 빌드/실행
+- [ ] 포트 매핑 접속
+- [ ] 바인드 마운트 반영
+- [ ] 볼륨 영속성
+- [ ] Git 설정
+- [ ] GitHub/VSCode 연동
+- [ ] (보너스) Compose / 환경변수 / SSH
 
 ---
 
