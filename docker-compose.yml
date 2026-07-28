@@ -3,21 +3,23 @@
 # 실행:  docker compose up -d   /   종료:  docker compose down
 services:
   web:
-    build: .                       # 같은 폴더의 Dockerfile로 빌드
+    build: .                          # 같은 폴더의 Dockerfile로 빌드
     image: codyssey-week1-web:1.0
     container_name: codyssey-web
     ports:
-      - "8080:80"                  # host:container 포트 매핑
+      - "${WEB_PORT:-8080}:80"        # 환경변수로 호스트 포트 변경 (기본 8080)
     environment:
-      - APP_ENV=dev                # 환경변수 주입 (설정과 코드 분리)
+      - APP_ENV=${APP_ENV:-dev}       # 환경변수 주입 (설정과 코드 분리)
     volumes:
-      - web-data:/data             # 이름있는 볼륨 → 데이터 영속성
+      - web-data:/data                # 이름있는 볼륨 → 데이터 영속성
     restart: unless-stopped
 
-  # 보너스: 멀티 컨테이너 예시(보조 서비스). 필요 시 주석 해제해서 사용.
-  # cache:
-  #   image: redis:alpine
-  #   container_name: codyssey-cache
+  # 멀티 컨테이너 + 네트워크 통신 확인용 보조 서비스
+  # web 컨테이너에서 서비스명 'api'로 접근되면 서비스 디스커버리 성공
+  api:
+    image: nginx:alpine
+    container_name: codyssey-api
+    restart: unless-stopped
 
 volumes:
-  web-data:                        # named volume 선언
+  web-data:                           # named volume 선언

@@ -526,6 +526,58 @@ $ git push
 - **확인**: `docker ps -a`에 vol-test 없음 / `docker volume ls`에 mydata 존재.
 - **해결**: 볼륨을 새 컨테이너(vol-test2)에 연결 → `docker exec vol-test2 cat /data/hello.txt` → `hi`. 볼륨이 컨테이너 수명과 분리됨을 확인.
 
-## (보너스)
+## 16. 보너스 과제
 
-[`docker-compose.yml`](./docker-compose.yml) 로 `docker compose up -d` / `down`. 환경변수 주입, SSH 키 push 등 수행 시 이 아래 추가.
+> compose 파일: [`docker-compose.yml`](./docker-compose.yml) (web + api 2개 서비스, 환경변수 포트). 각 코드블록 실행 후 실제 출력을 붙여넣는다.
+
+### (1) Docker Compose 기초 — 단일 서비스
+```bash
+$ docker compose up -d
+$ docker compose ps
+$ curl http://localhost:8080
+$ docker compose down
+# 실행 후 출력 붙여넣기
+```
+배움: 실행 명령이 "문서화된 실행 설정(compose.yml)"으로 바뀐다.
+
+### (2) 멀티 컨테이너 + 네트워크 통신
+web(nginx) + api(nginx)를 함께 띄우고, web에서 **서비스 이름 `api`** 로 접속되는지 확인.
+```bash
+$ docker compose up -d
+$ docker compose ps                              # web, api 둘 다 Up
+$ docker compose exec web wget -qO- http://api   # 서비스명 DNS 해석 → nginx 응답 오면 통신 성공
+$ docker compose down
+# 실행 후 출력 붙여넣기
+```
+배움: compose 네트워크에서 컨테이너가 서비스 이름으로 서로를 찾는다(서비스 디스커버리).
+
+### (3) Compose 운영 명령
+```bash
+$ docker compose up -d       # 실행
+$ docker compose ps          # 상태
+$ docker compose logs --tail=20   # 로그
+$ docker compose down        # 종료
+# 실행 후 출력 붙여넣기
+```
+
+### (4) 환경변수로 포트 변경
+compose의 `${WEB_PORT:-8080}` 를 이용해 호스트 포트를 바꿔 실행.
+```bash
+$ WEB_PORT=9090 docker compose up -d
+$ docker compose ps          # 0.0.0.0:9090->80 확인
+$ curl http://localhost:9090
+$ docker compose down
+# 실행 후 출력 붙여넣기
+```
+배움: 설정(포트)과 코드의 분리.
+
+### (5) GitHub SSH 키
+```bash
+$ ssh-keygen -t ed25519 -C "codyssey"     # 이미 키가 있으면 생략
+$ cat ~/.ssh/id_ed25519.pub               # 이 공개키를 GitHub > Settings > SSH and GPG keys 에 등록
+$ ssh -T git@github.com                    # "Hi SSUNOWL!" 나오면 성공
+$ git remote set-url origin git@github.com:SSUNOWL/Codyssey.git
+$ git push
+# 실행 후 출력 붙여넣기 (주의: 개인키 id_ed25519 원문은 절대 붙여넣지 말 것 — 공개키 .pub 만)
+```
+배움: HTTPS vs SSH 인증 방식 차이와 보안 습관.
